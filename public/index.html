@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10213f">
+  <meta name="description" content="Sistem manajemen stok dan kasir Syakila Shop">
+  <title>Syakila Shop — Manajemen Toko</title>
+  <link rel="stylesheet" href="/styles.css?v=20261105-3">
+  <script src="/app.js?v=20261105-3" defer></script>
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <div class="login-decoration"></div>
+    <form id="login-form" class="login-card">
+      <div class="brand-mark brand-mark-large">S</div>
+      <p class="eyebrow">SELAMAT DATANG DI</p>
+      <h1>Syakila Shop</h1>
+      <p class="muted">Masuk untuk mengelola toko Anda.</p>
+      <label for="login-username">Nama pengguna</label>
+      <input id="login-username" name="username" autocomplete="username" required maxlength="60" placeholder="Masukkan nama pengguna">
+      <label for="login-password">Kata sandi</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Masukkan kata sandi">
+      <p id="login-error" class="form-error" role="alert" aria-live="assertive"></p>
+      <button class="button button-primary button-wide" type="submit">Masuk ke dashboard <span aria-hidden="true">→</span></button>
+      <p class="login-help">Masuk menggunakan akun Admin, Owner, atau Kasir yang telah dibuat oleh pengelola toko.</p>
+      <p class="login-footnote">Akses aman untuk tim Syakila Shop</p>
+    </form>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Syakila Shop, dashboard">
+        <span class="brand-mark">S</span>
+        <span><strong>syakila<span class="brand-light">shop</span></strong><small>PENGELOLAAN TOKO</small></span>
+      </a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav id="main-nav" class="main-nav" aria-label="Menu utama">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" data-page="products"><span class="nav-icon">▦</span>Produk</button>
+        <button class="nav-link" data-page="inventory"><span class="nav-icon">◫</span>Stok barang</button>
+        <button class="nav-link" data-page="cashier"><span class="nav-icon">▣</span>Kasir</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▤</span>Laporan</button>
+        <button class="nav-link hidden" data-page="cashiers"><span class="nav-icon">♙</span>Akun kasir</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Semua tertata.</strong><p>Pantau stok dan transaksi toko dalam satu tempat.</p></div>
+        <button id="logout-button" class="logout-button"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Keluar</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobile-menu" class="mobile-menu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Syakila Shop</span><b>/</b><strong id="page-heading">Dashboard</strong></div>
+        <div class="topbar-user"><span class="status-dot"></span><span id="topbar-date"></span><span class="avatar" id="user-avatar">S</span><span><strong id="user-name">Pengguna</strong><small id="user-role">Kasir</small></span></div>
+      </header>
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+      <section id="page-content" class="page-content"></section>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+</body>
+</html>
